@@ -1,0 +1,18 @@
+@page
+@model PrivacyModel
+@{
+    ViewData["Title"] = "Challenge Notes";
+}
+
+<section class="card-shell">
+    <h1>Challenge Notes</h1>
+    <p>
+        This service is intentionally vulnerable for security training. Do not reuse any patterns from this project in
+        production systems.
+    </p>
+    <ul>
+        <li>BinaryFormatter deserialization is intentionally retained for compatibility.</li>
+        <li>Data Protection keys are expected to be private and tightly controlled.</li>
+        <li>Encrypted cookies are still untrusted if attackers can forge them.</li>
+    </ul>
+</section>

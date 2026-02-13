@@ -1,0 +1,35 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Mission";
+}
+
+<section class="hero-panel">
+    <p class="eyebrow">TRYHACKME TRAINING TARGET</p>
+    <h1>Cookie Cryptography Lab</h1>
+    <p>
+        This application uses ASP.NET Core Identity cookies, antiforgery, and a custom profile cookie protected with
+        Data Protection. Your task is to understand trust boundaries and recover the final flag.
+    </p>
+</section>
+
+<section class="grid-two">
+    <article class="card-shell">
+        <h2>Operator Workflow</h2>
+        <ol>
+            <li>Register and sign in.</li>
+            <li>Open the Profile page to generate the <code>App.Profile</code> cookie.</li>
+            <li>Inspect cookies and endpoint behavior.</li>
+            <li>Decide whether encrypted data is truly trustworthy.</li>
+        </ol>
+    </article>
+
+    <article class="card-shell">
+        <h2>Hints</h2>
+        <ul>
+            <li>Protected cookies are opaque binary blobs encoded with base64url.</li>
+            <li>The app retains old serialized profile blob support.</li>
+            <li>Support artifacts may still exist under conventional discovery paths.</li>
+        </ul>
+    </article>
+</section>

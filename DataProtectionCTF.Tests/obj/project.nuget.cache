@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "dgSpecHash": "G56dIVhRIbpegMEVmM6BYIN8jlUFf+17AiBNZgyY3NH/At/aZB2ZtRNsb1JCNmBq7nf+0xM2+d61o5xno3v80g==",
+  "success": false,
+  "projectFilePath": "/home/kali/Documents/Lehasa/DataProtectionCTF/DataProtectionCTF.Tests/DataProtectionCTF.Tests.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1301",
+      "level": "Error",
+      "message": "Failed to retrieve information about 'coverlet.collector' from remote source 'https://api.nuget.org/v3-flatcontainer/coverlet.collector/index.json'.",
+      "libraryId": "coverlet.collector"
+    },
+    {
+      "code": "NU1301",
+      "level": "Error",
+      "message": "Failed to retrieve information about 'Microsoft.NET.Test.Sdk' from remote source 'https://api.nuget.org/v3-flatcontainer/microsoft.net.test.sdk/index.json'.",
+      "libraryId": "Microsoft.NET.Test.Sdk"
+    },
+    {
+      "code": "NU1301",
+      "level": "Error",
+      "message": "Failed to retrieve information about 'xunit.runner.visualstudio' from remote source 'https://api.nuget.org/v3-flatcontainer/xunit.runner.visualstudio/index.json'.",
+      "libraryId": "xunit.runner.visualstudio"
+    },
+    {
+      "code": "NU1301",
+      "level": "Error",
+      "message": "Failed to retrieve information about 'xunit' from remote source 'https://api.nuget.org/v3-flatcontainer/xunit/index.json'.",
+      "libraryId": "xunit"
+    }
+  ]
+}

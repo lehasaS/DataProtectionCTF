@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: thm-cookielab
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      DP_KEYS_PATH: /app/dp-keys
+      CTF_FLAG_PATH: /app/flag.txt
+    volumes:
+      - ./dp-keys:/app/dp-keys
+      - ./app.db:/app/app.db
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

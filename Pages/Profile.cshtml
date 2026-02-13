@@ -1,0 +1,70 @@
+@page
+@model DataProtectionCTF.Pages.ProfileModel
+@{
+    ViewData["Title"] = "Profile Console";
+}
+
+<section class="hero-panel">
+    <p class="eyebrow">AUTHENTICATED OPERATOR ZONE</p>
+    <h1>Profile Console</h1>
+    <p>Identity user: <strong>@Model.Username</strong></p>
+    <p>App.Profile (prefix): <code>@Model.ProfileCookiePreview</code></p>
+    <p>
+        <a asp-area="Identity" asp-page="/Account/Manage/ChangePassword">Change password</a>
+    </p>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    <section class="status-strip">@Model.StatusMessage</section>
+}
+
+<section class="grid-two">
+    <article class="card-shell">
+        <h2>Preferences</h2>
+        <form method="post" class="profile-form">
+            <div class="mb-3">
+                <label asp-for="Input.Theme" class="form-label">Theme</label>
+                <select asp-for="Input.Theme" class="form-select">
+                    <option value="crt">crt</option>
+                    <option value="matrix">matrix</option>
+                    <option value="amber">amber</option>
+                </select>
+                <span asp-validation-for="Input.Theme" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Layout" class="form-label">Layout</label>
+                <select asp-for="Input.Layout" class="form-select">
+                    <option value="compact">compact</option>
+                    <option value="wide">wide</option>
+                    <option value="stacked">stacked</option>
+                </select>
+                <span asp-validation-for="Input.Layout" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-neo">Save Profile</button>
+        </form>
+    </article>
+
+    <article class="card-shell">
+        <h2>Deserializer Runtime</h2>
+        <dl class="runtime-list">
+            <dt>Attempted</dt>
+            <dd>@Model.StateResult.DeserializeAttempted</dd>
+            <dt>Type</dt>
+            <dd>@Model.StateResult.DeserializedType</dd>
+            <dt>Time Zone</dt>
+            <dd>@Model.StateResult.TimeZone</dd>
+            <dt>Layout</dt>
+            <dd>@Model.StateResult.Layout</dd>
+        </dl>
+
+        <h3>Output</h3>
+        <pre class="output-shell">@Model.StateResult.Message</pre>
+    </article>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
