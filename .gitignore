@@ -1,0 +1,37 @@
+# Build output
+bin/
+obj/
+out/
+publish/
+TestResults/
+
+# NuGet
+.nuget/
+packages/
+
+# IDE/editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.cache
+*.sln.docstates
+*.vspscc
+*.vssscc
+
+# Logs
+*.log
+
+# Local runtime state
+.codex
+.e2e/
+app.db-shm
+app.db-wal
+app.db-journal
+dp-keys/*.xml
+!dp-keys/.gitkeep
+
+# OS noise
+.DS_Store
+Thumbs.db
