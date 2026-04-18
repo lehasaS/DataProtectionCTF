@@ -64,17 +64,17 @@ public sealed class AppProfileCookieService
         catch (FormatException ex)
         {
             _logger.LogWarning(ex, "Failed to decode App.Profile cookie value.");
-            return ProfileCookieReadResult.Corrupt();
+            return ProfileCookieReadResult.Corrupt(ex.ToString());
         }
         catch (CryptographicException ex)
         {
             _logger.LogWarning(ex, "Failed to unprotect App.Profile cookie value.");
-            return ProfileCookieReadResult.Corrupt();
+            return ProfileCookieReadResult.Corrupt(ex.ToString());
         }
         catch (InvalidOperationException ex)
         {
             _logger.LogWarning(ex, "Failed to parse App.Profile plaintext payload.");
-            return ProfileCookieReadResult.Corrupt();
+            return ProfileCookieReadResult.Corrupt(ex.ToString());
         }
     }
 

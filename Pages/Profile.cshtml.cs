@@ -32,6 +32,8 @@ public class ProfileModel : PageModel
 
     public UnsafeStateExecutionResult StateResult { get; private set; } = new();
 
+    public string ResolvedTypeDisplay { get; private set; } = "(none)";
+
     public string ProfileCookiePreview { get; private set; } = "(not present)";
 
     [TempData]
@@ -50,17 +52,26 @@ public class ProfileModel : PageModel
         var readResult = _profileCookieService.TryRead(Request);
         ProfileCookieEnvelope? envelope = null;
         var issuedNewCookie = false;
+        var corruptCookie = false;
 
         if (readResult.Status == ProfileCookieReadStatus.Missing)
         {
             envelope = _profileCookieService.CreateDefaultEnvelope(user.Id, Username);
             _profileCookieService.Write(Response, envelope);
-            StatusMessage = "Initialized default profile cookie.";
+            StatusMessage = "A default profile cookie was issued for this account.";
             issuedNewCookie = true;
         }
         else if (readResult.Status == ProfileCookieReadStatus.Corrupt)
         {
             StatusMessage = "Profile settings corrupted. Support may need key export.";
+            StateResult = new UnsafeStateExecutionResult
+            {
+                Message = string.IsNullOrWhiteSpace(readResult.ErrorDetail)
+                    ? "App.Profile cookie read/unprotect failed."
+                    : readResult.ErrorDetail,
+                DeserializedType = "(cookie-read-failed)"
+            };
+            corruptCookie = true;
         }
         else
         {
@@ -71,17 +82,22 @@ public class ProfileModel : PageModel
         {
             Input.Theme = "crt";
             Input.Layout = "compact";
-            StateResult = new UnsafeStateExecutionResult
+            if (!corruptCookie)
             {
-                Message = "Cookie data unavailable.",
-                DeserializedType = "(none)"
-            };
+                StateResult = new UnsafeStateExecutionResult
+                {
+                    Message = "Profile cookie data is unavailable.",
+                    DeserializedType = "(none)"
+                };
+            }
+            ResolvedTypeDisplay = FormatTypeDisplay(StateResult.DeserializedType);
             PopulateCookiePreview();
             return Page();
         }
 
         Input.Theme = envelope.Theme;
         StateResult = _unsafeBinaryStateService.EvaluateBlob(envelope.BlobBase64);
+        ResolvedTypeDisplay = FormatTypeDisplay(StateResult.DeserializedType);
         Input.Layout = NormalizeLayout(StateResult.Layout);
         PopulateCookiePreview(issuedNewCookie);
 
@@ -112,7 +128,7 @@ public class ProfileModel : PageModel
             layout);
 
         _profileCookieService.Write(Response, envelope);
-        TempData[nameof(StatusMessage)] = "App.Profile refreshed with latest settings.";
+        TempData[nameof(StatusMessage)] = "Profile settings were saved and App.Profile was refreshed.";
 
         return RedirectToPage();
     }
@@ -121,7 +137,7 @@ public class ProfileModel : PageModel
     {
         if (issuedNewCookie)
         {
-            ProfileCookiePreview = "(fresh cookie issued in response)";
+            ProfileCookiePreview = "(new cookie issued in response)";
             return;
         }
 
@@ -153,6 +169,17 @@ public class ProfileModel : PageModel
             "stacked" => "stacked",
             _ => "compact"
         };
+    }
+
+    private static string FormatTypeDisplay(string? rawType)
+    {
+        if (string.IsNullOrWhiteSpace(rawType))
+        {
+            return "(none)";
+        }
+
+        var primary = rawType.Split(',', 2, StringSplitOptions.TrimEntries)[0];
+        return string.IsNullOrWhiteSpace(primary) ? rawType : primary;
     }
 
     public sealed class InputModel

@@ -3,7 +3,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Fate Labs</title>
+    <title>@ViewData["Title"] - Fate Labs Security</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" asp-append-version="true" />
+    <link rel="alternate icon" type="image/x-icon" href="~/favicon.ico" asp-append-version="true" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/DataProtectionCTF.styles.css" asp-append-version="true" />
@@ -13,7 +15,7 @@
     <header class="site-header">
         <nav class="navbar navbar-expand-lg navbar-dark">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">Fate Labs</a>
+                <a class="navbar-brand" asp-area="" asp-page="/Index">Fate Labs Security</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -21,13 +23,13 @@
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-page="/Index">Mission</a>
+                            <a class="nav-link" asp-area="" asp-page="/Index">Overview</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-page="/Profile">Profile</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-page="/Privacy">Notes</a>
+                            <a class="nav-link" asp-area="" asp-page="/Privacy">Trust Center</a>
                         </li>
                     </ul>
                     <partial name="_LoginPartial" />
@@ -42,7 +44,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            <span>Fate Labs :: Data Protection and Cryptographic Services</span>
+            <span>Fate Labs Security :: Data Protection and Cryptographic Services</span>
         </div>
     </footer>
 

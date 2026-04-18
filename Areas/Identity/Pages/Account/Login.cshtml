@@ -1,0 +1,44 @@
+@page
+@model DataProtectionCTF.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<section class="card-shell auth-shell">
+    <h1>Sign In</h1>
+    <p class="text-muted">Access the Fate Labs Security operations portal.</p>
+
+    <form id="account" method="post" class="mt-4">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Email" class="form-label"></label>
+            <input asp-for="Input.Email" class="form-control" autocomplete="username" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Password" class="form-label"></label>
+            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="Input.RememberMe" class="form-check-input" />
+            <label asp-for="Input.RememberMe" class="form-check-label"></label>
+        </div>
+
+        <button id="login-submit" type="submit" class="btn btn-neo w-100">Sign In</button>
+    </form>
+
+    <hr class="my-4" />
+    <p class="mb-0">
+        Need an account?
+        <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Create Account</a>
+    </p>
+</section>
+
+@section Scripts {
+    <partial name="/Pages/Shared/_ValidationScriptsPartial.cshtml" />
+}
+

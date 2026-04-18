@@ -43,7 +43,7 @@ public sealed class UnsafeBinaryStateService
             _logger.LogWarning(ex, "Failed to base64-decode serialized profile blob.");
             return new UnsafeStateExecutionResult
             {
-                Message = "Serialized blob is not valid base64.",
+                Message = BuildFailureMessage("Serialized state payload is not valid Base64.", ex),
                 DeserializedType = "(decode-failed)"
             };
         }
@@ -55,6 +55,7 @@ public sealed class UnsafeBinaryStateService
             {
 #pragma warning disable SYSLIB0011
                 var formatter = new BinaryFormatter();
+                formatter.Binder = new UnsafeLabSerializationBinder();
                 // Intentionally unsafe sink for CTF training.
                 deserialized = formatter.Deserialize(ms);
 #pragma warning restore SYSLIB0011
@@ -64,18 +65,18 @@ public sealed class UnsafeBinaryStateService
             {
                 DeserializeAttempted = true,
                 DeserializedType = deserialized?.GetType().AssemblyQualifiedName ?? "(null)",
-                Message = "BinaryFormatter blob was deserialized."
+                Message = "Serialized state payload was deserialized."
             };
 
             if (deserialized is SerializedProfileState state)
             {
                 result.Layout = string.IsNullOrWhiteSpace(state.Layout) ? "compact" : state.Layout;
                 result.TimeZone = string.IsNullOrWhiteSpace(state.TimeZone) ? "Africa/Johannesburg" : state.TimeZone;
-                result.Message = "Profile state object loaded from serialized blob.";
+                result.Message = "Profile state record was deserialized successfully.";
             }
             else
             {
-                result.Message = "Unexpected serialized object type loaded.";
+                result.Message = "A non-standard serialized object type was loaded.";
             }
 
             return result;
@@ -86,9 +87,14 @@ public sealed class UnsafeBinaryStateService
             return new UnsafeStateExecutionResult
             {
                 DeserializeAttempted = true,
-                Message = "Serialized blob failed during deserialization.",
+                Message = BuildFailureMessage("Deserialization failed for the supplied state payload.", ex),
                 DeserializedType = "(deserialize-failed)"
             };
         }
+    }
+
+    private static string BuildFailureMessage(string header, Exception ex)
+    {
+        return $"{header}{Environment.NewLine}{Environment.NewLine}{ex}";
     }
 }

@@ -13,9 +13,12 @@ public sealed class ProfileCookieReadResult
 
     public ProfileCookieEnvelope? Envelope { get; init; }
 
+    public string? ErrorDetail { get; init; }
+
     public static ProfileCookieReadResult Missing() => new() { Status = ProfileCookieReadStatus.Missing };
 
-    public static ProfileCookieReadResult Corrupt() => new() { Status = ProfileCookieReadStatus.Corrupt };
+    public static ProfileCookieReadResult Corrupt(string? errorDetail = null) =>
+        new() { Status = ProfileCookieReadStatus.Corrupt, ErrorDetail = errorDetail };
 
     public static ProfileCookieReadResult Success(ProfileCookieEnvelope envelope) =>
         new() { Status = ProfileCookieReadStatus.Success, Envelope = envelope };
@@ -66,7 +69,7 @@ public sealed class UnsafeStateExecutionResult
 
     public string DeserializedType { get; set; } = "(none)";
 
-    public string Message { get; set; } = "Serialized state was not processed.";
+    public string Message { get; set; } = "Serialized state payload was not processed.";
 
     public bool DeserializeAttempted { get; set; }
 }

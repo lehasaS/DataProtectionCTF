@@ -41,7 +41,11 @@ This is the intended unsafe sink for the CTF.
 
 Compatibility switches are explicitly enabled:
 - `AppContext.SetSwitch("System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization", true)`
+- `AppContext.SetSwitch("Switch.System.Runtime.Serialization.SerializationGuard.AllowProcessCreation", true)`
 - `<EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>`
+
+For Linux lab compatibility, the app also includes a controlled binder shim that maps ysoserial
+`TextFormattingRunProperties` payload type metadata into a local surrogate type.
 
 ## Ysoserial Compatibility Goal
 The challenge path is:
@@ -59,6 +63,33 @@ dotnet run
 ```
 
 Open the URL printed by Kestrel.
+
+## Cookie Helper Tool (Decrypt/Encrypt DP Layer)
+
+For troubleshooting player progress, a helper CLI is included at `scripts/dp-cookie-tool`.
+It only handles the ASP.NET Core Data Protection wrapper for `App.Profile`.
+
+Decrypt an `App.Profile` cookie:
+
+```bash
+dotnet run --project scripts/dp-cookie-tool -- \
+  decrypt \
+  --keybase keybase.txt \
+  --cookie '<APP_PROFILE_COOKIE_VALUE>' \
+  --out profile.txt
+```
+
+Encrypt plaintext back into a valid cookie:
+
+```bash
+dotnet run --project scripts/dp-cookie-tool -- \
+  encrypt \
+  --keybase keybase.txt \
+  --input-file profile.txt \
+  --out app_profile_cookie.txt
+```
+
+You can also use `--keys-dir dp-keys` instead of `--keybase keybase.txt`.
 
 ## Container Run
 

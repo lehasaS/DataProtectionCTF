@@ -18,6 +18,10 @@
     <Compile Remove="DataProtectionCTF.Tests/**" />
     <Content Remove="DataProtectionCTF.Tests/**" />
     <None Remove="DataProtectionCTF.Tests/**" />
+    <!-- Exclude standalone helper CLI from the main web app project graph. -->
+    <Compile Remove="scripts/dp-cookie-tool/**" />
+    <Content Remove="scripts/dp-cookie-tool/**" />
+    <None Remove="scripts/dp-cookie-tool/**" />
   </ItemGroup>
 
   <ItemGroup>

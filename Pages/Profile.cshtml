@@ -1,16 +1,16 @@
 @page
 @model DataProtectionCTF.Pages.ProfileModel
 @{
-    ViewData["Title"] = "Profile Console";
+    ViewData["Title"] = "Profile Management";
 }
 
 <section class="hero-panel">
-    <p class="eyebrow">AUTHENTICATED OPERATOR ZONE</p>
-    <h1>Profile Console</h1>
-    <p>Identity user: <strong>@Model.Username</strong></p>
-    <p>App.Profile (prefix): <code>@Model.ProfileCookiePreview</code></p>
+    <p class="eyebrow">SECURE OPERATIONS PORTAL</p>
+    <h1>Profile Management</h1>
+    <p>Signed-in account: <strong>@Model.Username</strong></p>
+    <p>App.Profile preview: <code>@Model.ProfileCookiePreview</code></p>
     <p>
-        <a asp-area="Identity" asp-page="/Account/Manage/ChangePassword">Change password</a>
+        <a asp-area="Identity" asp-page="/Account/Manage/ChangePassword">Change Password</a>
     </p>
 </section>
 
@@ -26,9 +26,9 @@
             <div class="mb-3">
                 <label asp-for="Input.Theme" class="form-label">Theme</label>
                 <select asp-for="Input.Theme" class="form-select">
-                    <option value="crt">crt</option>
-                    <option value="matrix">matrix</option>
-                    <option value="amber">amber</option>
+                    <option value="crt">CRT</option>
+                    <option value="matrix">Matrix</option>
+                    <option value="amber">Amber</option>
                 </select>
                 <span asp-validation-for="Input.Theme" class="text-danger"></span>
             </div>
@@ -36,31 +36,31 @@
             <div class="mb-3">
                 <label asp-for="Input.Layout" class="form-label">Layout</label>
                 <select asp-for="Input.Layout" class="form-select">
-                    <option value="compact">compact</option>
-                    <option value="wide">wide</option>
-                    <option value="stacked">stacked</option>
+                    <option value="compact">Compact</option>
+                    <option value="wide">Wide</option>
+                    <option value="stacked">Stacked</option>
                 </select>
                 <span asp-validation-for="Input.Layout" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-neo">Save Profile</button>
+            <button type="submit" class="btn btn-neo">Save Settings</button>
         </form>
     </article>
 
     <article class="card-shell">
-        <h2>Deserializer Runtime</h2>
+        <h2>Serialization Runtime Details</h2>
         <dl class="runtime-list">
-            <dt>Attempted</dt>
+            <dt>Deserialize Attempted</dt>
             <dd>@Model.StateResult.DeserializeAttempted</dd>
-            <dt>Type</dt>
-            <dd>@Model.StateResult.DeserializedType</dd>
+            <dt>Resolved Type</dt>
+            <dd>@Model.ResolvedTypeDisplay</dd>
             <dt>Time Zone</dt>
             <dd>@Model.StateResult.TimeZone</dd>
             <dt>Layout</dt>
             <dd>@Model.StateResult.Layout</dd>
         </dl>
 
-        <h3>Output</h3>
+        <h3>Processing Result</h3>
         <pre class="output-shell">@Model.StateResult.Message</pre>
     </article>
 </section>

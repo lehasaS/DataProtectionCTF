@@ -1,12 +1,13 @@
 @page
 @model ErrorModel
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = "Request Error";
 }
 
 <section class="card-shell">
-    <h1>Error</h1>
-    <p>An unexpected error occurred while processing your request.</p>
+    <h1>Request Error</h1>
+    <p>An unexpected condition occurred while processing your request.</p>
+    <p>Please retry the operation. If the issue persists, contact platform support with the request identifier below.</p>
 
     @if (Model.ShowRequestId)
     {
