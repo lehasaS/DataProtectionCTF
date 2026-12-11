@@ -42,7 +42,7 @@ RUN mkdir -p /app/dp-keys && \
     chmod 0700 /app/dp-keys
 
 # Application configuration
-ENV ASPNETCORE_URLS=http://127.0.0.1:8080
+ENV ASPNETCORE_URLS=http://0.0.0.0:8080
 ENV ASPNETCORE_ENVIRONMENT=Production
 ENV DP_KEYS_PATH=/app/dp-keys
 ENV CTF_FLAG_PATH=/app/flag.txt

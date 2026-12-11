@@ -12,7 +12,7 @@ services:
 
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      ASPNETCORE_URLS: http://127.0.0.1:8080
+      ASPNETCORE_URLS: http://0.0.0.0:8080
       DP_KEYS_PATH: /app/dp-keys
       CTF_FLAG_PATH: /app/flag.txt
 
